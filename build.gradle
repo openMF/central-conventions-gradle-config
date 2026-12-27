@@ -10,36 +10,17 @@ scmVersion {
         prefix = "v"
         versionSeparator = ""
     }
-    nextVersion {
-        suffix = "alpha"
-        separator = "-"
-    }
 
-    branchVersionIncrementer = [
-            "main": { context ->
-                context.currentVersion
-            },
-            "dev": { context ->
-                "${context.currentVersion}-SNAPSHOT"
-            },
-            "alpha/.*": { context ->
-                "${context.currentVersion}-alpha.${context.scmPosition.distance}"
-            },
-            "beta/.*": { context ->
-                "${context.currentVersion}-beta.${context.scmPosition.distance}"
-            },
-            "rc/.*": { context ->
-                "${context.currentVersion}-rc.${context.scmPosition.distance}"
-            }
+    branchVersionCreator = [
+        "main"      : "simple",
+        "dev"       : "simple",
+        "support/.*": "simple"
     ]
 
-    checks {
-        uncommittedChanges = true
-        aheadOfRemote = true
-        snapshotDependencies = true
-    }
-
-    localOnly = false
+    branchVersionIncrementer = [
+        "support/.*": "incrementPatch",
+        "dev"       : "incrementMinor"
+    ]
 }
 
 version = scmVersion.version
