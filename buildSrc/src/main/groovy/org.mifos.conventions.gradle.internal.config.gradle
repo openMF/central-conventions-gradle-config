@@ -8,7 +8,7 @@ version = rootProject.version
 tasks.register("mifosConfigZip", Zip) {
     group = "mifos"
     description = "Pack Common Mifos Build Configuration"
-    archiveBaseName = "mifos-conventions-gradle-base-config"
+    // archiveBaseName = "central-conventions-gradle-config"
 
     from("src/main/config") {
         into "config"
@@ -22,7 +22,7 @@ tasks.build.dependsOn mifosConfigZip
 publishing {
     publications {
         mavenZip(MavenPublication) {
-            artifact source: mifosConfigZip, classifier: "config", extension: "zip"
+            artifact source: mifosConfigZip, classifier: "cfg", extension: "zip"
         }
     }
     repositories {
